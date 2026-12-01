@@ -7,6 +7,54 @@ plugin, MCP server and tool I rely on.
 - **[skills/](skills/)**: skills I wrote, mostly a PR workflow (issue → plan → PR → green CI → merged).
 - **[profiles/](profiles/)**: `CLAUDE.md`, `settings.json` and status line for each profile.
 
+## My workflow at work
+
+I work in [T3 Code](https://github.com/pingdotgg/t3code), one thread per issue, and usually have
+3–5 threads going at once. Each thread has its own git worktree, so the threads never share a checkout.
+The skills in [`skills/`](skills/) carry an issue from ticket to merged PR, and my job is mostly to make
+the decisions: answer questions, sign off plans, review diffs and approve pushes.
+
+```mermaid
+flowchart LR
+    A["New thread<br/>/fix-issue 123"] --> B["Investigate +<br/>one round of questions"]
+    B --> C{"Plan<br/>sign-off"}
+    C -->|go ahead| D["Implement +<br/>verify"]
+    D --> E["I review the diff"]
+    E --> F["/draft-pr"]
+    F --> G["/babysit-pr"]
+    G -->|conflicts| H["fix-conflicts"]
+    G -->|red CI| I["fix-ci"]
+    G -->|review comments| J["pr-feedback"]
+    H & I & J --> G
+    G --> K(["Merged"])
+```
+
+1. **Start a thread per issue.** I open a new T3 thread and run `/fix-issue <issue>`. It takes a GitHub
+   issue, a Jira key or both. It reads the ticket, its parent and siblings, and the code on the latest
+   base, and stops early if the work is already done.
+2. **Answer once, sign off once.** It asks everything it needs in a single round of questions, then
+   writes a plan: the files it will change, the tests, and what's out of scope. Nothing is edited until
+   I say go.
+3. **Implement and verify.** It implements and runs the tests, lint and type checks, but never commits.
+   Before handing over, it checks the open PRs and **the other threads' worktrees** for files that
+   overlap, and test-merges them to catch conflicts between my own parallel threads early.
+4. **Open the PR.** After I've read the diff, `/draft-pr` names the branch to convention, commits,
+   pushes and opens a draft PR with a short description from the repo's template.
+5. **Babysit until merged.** `/babysit-pr` loops until the PR is merged: it fixes conflicts
+   (`fix-conflicts`) and failing CI (`fix-ci`), handles Greptile and SonarQube findings, and drafts
+   answers to reviewers (`pr-feedback`). It sends me a push notification when it needs me, and once the
+   PR is approved it won't push without my go, because a push would dismiss the approvals.
+
+**Running 3–5 threads at once.** Most of a thread's time goes to waiting: on me at the plan sign-off,
+on CI, on reviewers. So while one thread waits I'm answering another. Two things keep parallel threads
+from stepping on each other:
+
+- **Planning siblings together.** `/fix-issue 124 parallel: #125 #126` plans which branch owns which
+  files, and the merge order, so sub-issues of the same epic can be built side by side.
+- **Waiting on another thread.** When one branch has to build on another, `/wait-for #456 then rebase
+  onto it` holds the thread until that PR merges, then continues. It can also wait for another
+  thread to finish or for a Jira ticket to reach a status.
+
 ## Two profiles
 
 I keep work and personal use apart with two config directories and two shell aliases:
