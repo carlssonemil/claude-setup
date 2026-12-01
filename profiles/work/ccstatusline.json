@@ -1,0 +1,89 @@
+{
+  "version": 4,
+  "lines": [
+    [
+      {
+        "id": "04ead2b6-fd81-4696-b9fc-37e9e09108ab",
+        "type": "git-root-dir",
+        "color": "brightBlack"
+      },
+      {
+        "id": "5",
+        "type": "git-branch",
+        "color": "white",
+        "rawValue": false
+      },
+      {
+        "id": "b447ea91-d823-402a-af08-a261a180634b",
+        "type": "separator"
+      },
+      {
+        "id": "1",
+        "type": "model",
+        "color": "yellow",
+        "rawValue": true
+      },
+      {
+        "id": "2",
+        "type": "separator"
+      },
+      {
+        "id": "3",
+        "type": "context-percentage",
+        "color": "brightBlack",
+        "rawValue": true
+      },
+      {
+        "id": "4",
+        "type": "separator"
+      },
+      {
+        "id": "70be7965-b5b2-4b86-bcf7-1bc82b75ceda",
+        "type": "session-clock",
+        "color": "brightBlack",
+        "rawValue": true
+      },
+      {
+        "id": "6",
+        "type": "separator"
+      },
+      {
+        "id": "df33b344-81ba-40ba-8d20-86f67d1212cf",
+        "type": "session-cost",
+        "rawValue": true
+      },
+      {
+        "id": "dea967e3-f398-466a-98b3-99e76369fdee",
+        "type": "separator"
+      },
+      {
+        "id": "2ca81290-2eb1-4033-b369-abcf3c867e9a",
+        "type": "custom-text",
+        "color": "brightBlack",
+        "customText": "Work"
+      }
+    ],
+    [],
+    []
+  ],
+  "flexMode": "full-minus-40",
+  "compactThreshold": 60,
+  "colorLevel": 2,
+  "defaultPadding": "",
+  "inheritSeparatorColors": false,
+  "globalBold": false,
+  "minimalistMode": false,
+  "powerline": {
+    "enabled": false,
+    "separators": [
+      ""
+    ],
+    "separatorInvertBackground": [
+      false
+    ],
+    "startCaps": [],
+    "endCaps": [],
+    "autoAlign": false,
+    "continueThemeAcrossLines": false
+  }
+}

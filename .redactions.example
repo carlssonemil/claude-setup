@@ -1,0 +1,9 @@
+# Copy to .redactions (gitignored) and fill in real values.
+# One pair per line: <text to hide><TAB><replacement>. Literal, case-sensitive.
+# Pairs apply top to bottom, so put longer strings before the shorter ones they contain.
+# scripts/check-public.sh fails if any left-hand value is still in the repo.
+my-company/private-repo	acme/backend-app
+private-repo	backend-app
+jira.my-company.com	jira.example.com
+MyCompany	Acme
+mycompany	acme

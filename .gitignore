@@ -1,0 +1,4 @@
+# Real redaction pairs name the company, so they never leave this machine.
+.redactions
+.DS_Store
+node_modules/
