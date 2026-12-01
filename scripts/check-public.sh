@@ -3,7 +3,7 @@
 # your home path, or something shaped like a secret. Also works as a git pre-commit hook.
 set -uo pipefail
 
-REPO="$(cd "$(dirname "$0")/.." && pwd)"
+REPO="$(cd "$(dirname "$(realpath "$0")")/.." && pwd)" # realpath: works when run via the hook symlink
 cd "$REPO"
 found=0
 
